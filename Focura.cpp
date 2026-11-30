@@ -12,7 +12,10 @@ int main() {
     string arrJam[50];
     int arrDurasi[50];
     string arrMetode[50];
+    int arrIstirahat[50];
+    int arrSesi[50];
     int jumlahJadwal = 0; 
+    
 
     string arrPrioritas[50];
     int jumlahPelajaran = 0;
@@ -34,42 +37,63 @@ int main() {
                 cout << "Belum ada jadwal yang ditambahkan." << endl;
             } else {
                 for (int i = 0; i < jumlahJadwal; i++) {
-                    cout << arrHari[i] << "\t: " 
-                         << arrPelajaran[i] << " | " 
-                         << arrJam[i] << " | " 
-                         << arrDurasi[i] << " menit (" 
-                         << arrMetode[i] << ")" << endl;
+                    int totalMenit = arrDurasi[i] * arrSesi[i];
+                    cout << i + 1 << ". " <<arrHari[i] << " (" << arrJam[i] << ") - "
+                         << arrPelajaran[i] << endl;
+                    cout << "    Metode    : " << arrMetode[i] << " (" << arrSesi[i] << " sesi)" << endl;
+                    cout << "    Rincian   : " << arrDurasi[i] << " menit belajar, "
+                         << arrIstirahat[i] << " menit istirahat (Total belajar: "
+                         << totalMenit << " menit)" << endl;
                 }
             }
         }
         else if (pilihan == 2) {
-            cout << "\n--- TAMBAH JADWAL ---" << endl;
+            cout << "\n--- TAMBAH JADWAL & METODE BELAJAR ---" << endl;
             if (jumlahJadwal < 50) {
                 cin.ignore(); 
                 cout << "Mata pelajaran: ";
                 getline(cin, arrPelajaran[jumlahJadwal]); 
 
                 cout << "Hari: ";
-                cin >> arrHari[jumlahJadwal];
+                getline(cin, arrHari[jumlahJadwal]);
 
                 cout << "Jam (contoh 19.00): ";
-                cin >> arrJam[jumlahJadwal];
+                getline(cin, arrJam[jumlahJadwal]);
 
-                cout << "Pilih Metode Belajar:\n1. Pomodoro (25 menit)\n2. Custom\nPilih: ";
+                cout << "\nPilih Metode Belajar:" << endl;
+                cout << "1. Pomodoro (25 menit belajar & 5 menit istirahat)" << endl;
+                cout << "2. Custom (Atur sendiri durasi belajar & istirahat)" << endl;
+                cout << "Pilih (1/2): ";
                 int metode;
                 cin >> metode;
 
                 if (metode == 1) {
-                    arrDurasi[jumlahJadwal] = 25;
                     arrMetode[jumlahJadwal] = "Pomodoro";
-                    cout << "Metode Pomodoro dipilih. Durasi otomatis 25 menit." << endl;
-                } else {
-                    cout << "Durasi belajar (menit): ";
-                    cin >> arrDurasi[jumlahJadwal];
-                    arrMetode[jumlahJadwal] = "Custom";
+                    arrDurasi[jumlahJadwal] = 25;
+                    arrIstirahat[jumlahJadwal] = 5;
+                    
+                    cout << "Jumlah sesi belajar: ";
+                    cin >> arrSesi[jumlahJadwal];
+                    
 
-                    if (arrDurasi[jumlahJadwal] > 300) {
-                        cout << "Peringatan: Jadwal belajarmu lebih dari 5 jam. Jangan lupa sediakan waktu istirahat!" << endl;
+                    cout << "Metode Pomodoro dipilih: "
+                         << arrSesi[jumlahJadwal] << " sesi ("
+                         << arrDurasi[jumlahJadwal] << " menit belajar, "
+                         << arrIstirahat[jumlahJadwal] << " menit istirahat). " << endl;
+                }else {
+                    arrMetode[jumlahJadwal] = "Custom";
+                    cout << "Durasi belajar per sesi (menit): ";
+                    cin >> arrDurasi[jumlahJadwal];
+                    
+                    cout << "Durasi istirahat per sesi (menit): ";
+                    cin >> arrIstirahat[jumlahJadwal];
+
+                    cout << "Jumlah sesi belajar: ";
+                    cin >> arrSesi[jumlahJadwal];
+
+                    int totalDurasiBelajar = arrDurasi[jumlahJadwal] * arrSesi[jumlahJadwal];
+                    if (totalDurasiBelajar > 300) {
+                        cout << "Peringatan: Total jadwal belajarmu lebih dari 5 jam. Jangan lupa manfaatkan waktu istirahat" << endl;
                     }
                 }
 
