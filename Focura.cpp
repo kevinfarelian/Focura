@@ -27,7 +27,8 @@ int main() {
         cout << "3. Atur Target Belajar" << endl;
         cout << "4. Catat Waktu Belajar" << endl;
         cout << "5. Lihat Progress Belajar" << endl;
-        cout << "6. Keluar" << endl;
+        cout << "6. Statistik Belajar" << endl;
+        cout << "7. Keluar" << endl;
         cout << "Pilih menu: ";
         cin >> pilihan;
 
@@ -132,14 +133,30 @@ int main() {
                 cout << "Silakan atur target terlebih dahulu." << endl;
             }
         }
-        else if (pilihan == 6) {
+        else if (pilihan == 6) { 
+            int totalRencana = 0;
+            int totalSesi = 0;
+
+            for (int i = 0; i < jumlahJadwal; i++ {
+                totalRencana += arrDurasi[i] * arrSesi[i];
+                totalSesi += arrSesi[i];
+            }
+
+            cout << "\n===== STATISTIK BELAJAR =====" << endl;
+            cout << "Jumlah jadwal: " << jumlahJadwal << endl;
+            cout << "Total sesi belajar: " << totalSesi << endl;
+            cout << "Total rencana belajar: " << totalRencana << " menit" << endl;
+            cout << "Total waktu belajar: " << totalBelajar << " menit" << endl;
+        }
+            
+        else if (pilihan == 7) {
             cout << "\nTerima kasih telah menggunakan Study Tracker!" << endl;
         }
         else {
             cout << "Pilihan tidak tersedia!" << endl;
         }
 
-    } while (pilihan != 6);
+    } while (pilihan != 7);
 
     return 0;
 }
