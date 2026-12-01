@@ -40,7 +40,8 @@ int main() {
         cout << "6. Statistik Belajar" << endl;
         cout << "7. Tambah dan Tandai Tugas " << endl;
         cout << "8. Pengingat Tugas dan Belajar" << endl;
-        cout << "9. Keluar" << endl;
+        cout << "9. Riwayat Aktivitas Belajar" << endl;
+        cout << "10. Keluar" << endl;
         cout << "Pilih menu: ";
         cin >> pilihan;
 
@@ -140,17 +141,36 @@ int main() {
             cin >> target;
             cout << "Target berhasil diatur!" << endl;
         }
+
         else if (pilihan == 4) {
-            int waktuBaru;
-            cout << "\nMasukkan waktu yang sudah digunakan untuk belajar: ";
-            cin >> waktuBaru;
+            if (jumlahAktivitas < 50) {
+                cin.ignore();
 
-            if (waktuBaru > 300) {
-                cout << "Peringatan: Sesi belajar ini sangat panjang! Jangan lupa regangkan otot dan istirahatkan mata." << endl;
+                cout << "\n===== CATAT AKTIVITAS BELAJAR =====" << endl;
+
+                cout << "Nama aktivitas / mata pelajaran: ";
+                getline(cin, arrAktivitas[jumlahAktivitas]);
+
+                cout << "Tanggal belajar: (DD-MM-YYYY) ";
+                getline(cin, arrTanggalAktivitas[jumlahAktivitas]);
+
+                cout << "Waktu belajar (menit): ";
+                cin >> arrWaktuAktivitas[jumlahAktivitas];
+
+                int waktuBaru = arrWaktuAktivitas[jumlahAktivitas];
+
+                if (waktuBaru > 300) {
+                    cout << "Peringatan: Sesi belajar ini sangat panjang! "
+                        << "Jangan lupa istirahat." << endl;
+                }
+
+                totalBelajar += waktuBaru;
+                jumlahAktivitas++;
+
+                cout << "Aktivitas belajar berhasil disimpan!" << endl;
+            } else {
+                cout << "Kapasitas aktivitas belajar penuh!" << endl;
             }
-
-            totalBelajar = totalBelajar + waktuBaru;
-            cout << "Waktu belajar berhasil dicatat!" << endl;
         }
         else if (pilihan == 5) {
             cout << "\n===== PROGRESS BELAJAR =====" << endl;
@@ -243,19 +263,38 @@ int main() {
             if (tugasbelumselesai == 0) {
                 cout << "Tidak ada tugas yang belum selesai." << endl;
             } else {
-                cout << "total tugas yang belum selesai: " << tugasbelumselesai << " tugas. ayo selesaikan segera!" << endl;
+                cout << "Total tugas yang belum selesai: " << tugasbelumselesai << " tugas. ayo selesaikan segera!" << endl;
             }
             
         }
-            
+
         else if (pilihan == 9) {
+            cout << "\n===== RIWAYAT AKTIVITAS BELAJAR =====" << endl;
+
+            if (jumlahAktivitas == 0) {
+                cout << "Belum ada aktivitas belajar yang dicatat." << endl;
+            } else {
+                for (int i = 0; i < jumlahAktivitas; i++) {
+                    cout << "\nAktivitas ke-" << i + 1 << endl;
+                    cout << "Nama Aktivitas : " << arrAktivitas[i] << endl;
+                    cout << "Tanggal        : " << arrTanggalAktivitas[i] << endl;
+                    cout << "Durasi Belajar : " << arrWaktuAktivitas[i]
+                        << " menit" << endl;
+                }
+
+                cout << "\nTotal aktivitas: " << jumlahAktivitas << endl;
+                cout << "Total waktu belajar: " << totalBelajar << " menit" << endl;
+            }
+        }
+            
+        else if (pilihan == 10) {
             cout << "\nTerima kasih telah menggunakan Study Tracker!" << endl;
         }
         else {
             cout << "Pilihan tidak tersedia!" << endl;
         }
 
-    } while (pilihan != 9);
+    } while (pilihan != 10);
 
     return 0;
 }
