@@ -151,7 +151,7 @@ int main() {
                 cout << "Nama aktivitas / mata pelajaran: ";
                 getline(cin, arrAktivitas[jumlahAktivitas]);
 
-                cout << "Tanggal belajar: (DD-MM-YYYY) ";
+                cout << "Tanggal belajar (DD-MM-YYYY): ";
                 getline(cin, arrTanggalAktivitas[jumlahAktivitas]);
 
                 cout << "Waktu belajar (menit): ";
