@@ -147,7 +147,6 @@ int main() {
                 cin.ignore();
 
                 cout << "\n===== CATAT AKTIVITAS BELAJAR =====" << endl;
-
                 cout << "Nama aktivitas / mata pelajaran: ";
                 getline(cin, arrAktivitas[jumlahAktivitas]);
 
@@ -201,7 +200,7 @@ int main() {
             
             }
          else if (pilihan == 7) {
-            cout << "\n===== Tugas =====" << endl;
+            cout << "\n===== TUGAS =====" << endl;
             cout << "1. Tambah Tugas" << endl;
             cout << "2. Tandai Tugas Selesai" << endl;
             cout << "pilih menu: ";
@@ -241,8 +240,7 @@ int main() {
             }
         }
         else if (pilihan == 8) {
-            cout << "\n===== pengingat =====" << endl;
-
+            cout << "\n===== PENGINGAT =====" << endl;
             cout << "[Status Belajar Hari ini]" << endl;
             if (totalBelajar == 0) {
                 cout << "PERINGATAN: Kamu belum belajar Hari ini! Ayo mulai belajar!" << endl;
@@ -263,14 +261,13 @@ int main() {
             if (tugasbelumselesai == 0) {
                 cout << "Tidak ada tugas yang belum selesai." << endl;
             } else {
-                cout << "Total tugas yang belum selesai: " << tugasbelumselesai << " tugas. ayo selesaikan segera!" << endl;
+                cout << "total tugas yang belum selesai: " << tugasbelumselesai << " tugas. ayo selesaikan segera!" << endl;
             }
             
         }
 
         else if (pilihan == 9) {
             cout << "\n===== RIWAYAT AKTIVITAS BELAJAR =====" << endl;
-
             if (jumlahAktivitas == 0) {
                 cout << "Belum ada aktivitas belajar yang dicatat." << endl;
             } else {
